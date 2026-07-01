@@ -1,0 +1,1271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alrose's AI Automation Portfolio | Zapier Workflows</title>
+  <meta name="description" content="Portfolio for AI automation services using Zapier, OpenAI, CRM tools, forms, email, spreadsheets, and business operations workflows.">
+  <style>
+    :root {
+      --ink: #17211d;
+      --muted: #5d6b64;
+      --line: #d9e2dc;
+      --paper: #f7f8f3;
+      --white: #ffffff;
+      --green: #17735d;
+      --mint: #d9f2e8;
+      --coral: #ff6b4a;
+      --gold: #f2b84b;
+      --blue: #3478c7;
+      --shadow: 0 18px 45px rgba(23, 33, 29, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.55;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(247, 248, 243, 0.92);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav {
+      width: min(1120px, calc(100% - 32px));
+      min-height: 68px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      color: var(--white);
+      background: var(--coral);
+      border-radius: 7px;
+      font-weight: 900;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 650;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 18px;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      background: var(--ink);
+      color: var(--white);
+      font-weight: 750;
+      box-shadow: 0 10px 22px rgba(23, 33, 29, 0.16);
+    }
+
+    .button.secondary {
+      background: var(--white);
+      color: var(--ink);
+      border-color: var(--line);
+      box-shadow: none;
+    }
+
+    .hero {
+      min-height: calc(100vh - 68px);
+      display: grid;
+      align-items: center;
+      padding: 72px 0 40px;
+      background:
+        linear-gradient(90deg, rgba(247, 248, 243, 0.94), rgba(247, 248, 243, 0.68) 54%, rgba(247, 248, 243, 0.5)),
+        url("https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1800&q=80") center / cover;
+    }
+
+    .hero-inner,
+    .section-inner {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(320px, 440px);
+      gap: 40px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 850;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      background: var(--coral);
+      border-radius: 50%;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 0;
+      font-size: clamp(42px, 6vw, 78px);
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+
+    .hero-copy {
+      max-width: 630px;
+      margin: 24px 0 30px;
+      color: #3f4c46;
+      font-size: clamp(17px, 2vw, 21px);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .workflow-board {
+      display: grid;
+      gap: 14px;
+      padding: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.82);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .zap-card {
+      display: grid;
+      grid-template-columns: 44px 1fr auto;
+      align-items: center;
+      gap: 12px;
+      min-height: 78px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+    }
+
+    .zap-icon {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      color: var(--white);
+      font-weight: 900;
+    }
+
+    .zap-icon.orange {
+      background: var(--coral);
+    }
+
+    .zap-icon.green {
+      background: var(--green);
+    }
+
+    .zap-icon.blue {
+      background: var(--blue);
+    }
+
+    .zap-card strong {
+      display: block;
+      font-size: 15px;
+    }
+
+    .zap-card span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .status {
+      min-width: 70px;
+      padding: 6px 9px;
+      border-radius: 999px;
+      background: var(--mint);
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    section {
+      padding: 78px 0;
+    }
+
+    .section-heading {
+      max-width: 720px;
+      margin-bottom: 34px;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .section-heading p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .metric {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+    }
+
+    .metric strong {
+      display: block;
+      color: var(--green);
+      font-size: 34px;
+      line-height: 1;
+    }
+
+    .metric span {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 650;
+    }
+
+    .sample {
+      background: #eef5f0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .sample-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(320px, 1.05fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .sample-layout + .sample-layout {
+      margin-top: 22px;
+    }
+
+    .sample-card,
+    .sample-output {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+      box-shadow: 0 12px 30px rgba(23, 33, 29, 0.08);
+    }
+
+    .sample-card {
+      padding: 24px;
+    }
+
+    .sample-label {
+      display: inline-flex;
+      margin-bottom: 16px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: var(--mint);
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 850;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .sample-card h3,
+    .sample-output h3 {
+      margin: 0 0 10px;
+      font-size: 24px;
+      line-height: 1.18;
+    }
+
+    .sample-card p,
+    .sample-output p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .automation-stack {
+      display: grid;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .automation-step {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 12px;
+      align-items: start;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfcf9;
+    }
+
+    .step-token {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      color: var(--white);
+      background: var(--coral);
+      font-weight: 900;
+    }
+
+    .automation-step:nth-child(2) .step-token {
+      background: var(--gold);
+      color: var(--ink);
+    }
+
+    .automation-step:nth-child(3) .step-token {
+      background: var(--green);
+    }
+
+    .automation-step:nth-child(4) .step-token {
+      background: var(--blue);
+    }
+
+    .automation-step strong {
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .automation-step span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .sample-output {
+      overflow: hidden;
+    }
+
+    .output-header {
+      padding: 20px 22px;
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    .output-header p {
+      color: #c4d1cb;
+    }
+
+    .output-body {
+      display: grid;
+      gap: 14px;
+      padding: 18px;
+    }
+
+    .record {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fbfcf9;
+    }
+
+    .record-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 7px 0;
+      border-bottom: 1px solid #e8eee9;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .record-row:last-child {
+      border-bottom: 0;
+    }
+
+    .record-row strong {
+      color: var(--ink);
+      text-align: right;
+    }
+
+    .draft-email {
+      padding: 16px;
+      border-left: 4px solid var(--coral);
+      border-radius: 8px;
+      background: #fff7f4;
+      color: #4c413d;
+      font-size: 14px;
+    }
+
+    .tool-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .tool-pill {
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: #eef3f0;
+      color: #43534b;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .project {
+      min-height: 330px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+    }
+
+    .project-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .project-badge {
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: #eef3f0;
+      color: #43534b;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .mini-flow {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+    }
+
+    .dot:nth-child(1) {
+      background: var(--coral);
+    }
+
+    .dot:nth-child(2) {
+      background: var(--gold);
+    }
+
+    .dot:nth-child(3) {
+      background: var(--blue);
+    }
+
+    .project h3 {
+      margin: 0 0 10px;
+      font-size: 22px;
+      line-height: 1.18;
+    }
+
+    .project p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .project-result {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: var(--green);
+      font-weight: 850;
+    }
+
+    .services-band {
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    .services-band .section-heading p {
+      color: #c4d1cb;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .service {
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      gap: 16px;
+      padding: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .service-icon {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      background: var(--coral);
+      color: var(--white);
+      font-size: 24px;
+      font-weight: 900;
+    }
+
+    .service h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+    }
+
+    .service p {
+      margin: 0;
+      color: #c4d1cb;
+    }
+
+    .process {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      counter-reset: steps;
+    }
+
+    .step {
+      position: relative;
+      min-height: 210px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+      counter-increment: steps;
+    }
+
+    .step::before {
+      content: "0" counter(steps);
+      display: inline-grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      margin-bottom: 28px;
+      border-radius: 8px;
+      background: var(--mint);
+      color: var(--green);
+      font-weight: 900;
+    }
+
+    .step h3 {
+      margin: 0 0 8px;
+      font-size: 19px;
+    }
+
+    .step p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .contact {
+      padding-bottom: 88px;
+    }
+
+    .contact-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 24px;
+      align-items: center;
+      padding: 34px;
+      border-radius: 8px;
+      background: var(--green);
+      color: var(--white);
+    }
+
+    .contact-panel h2 {
+      margin-bottom: 10px;
+    }
+
+    .contact-panel p {
+      max-width: 670px;
+      margin: 0;
+      color: #ddf3eb;
+      font-size: 18px;
+    }
+
+    .contact-panel .button {
+      background: var(--white);
+      color: var(--green);
+      box-shadow: none;
+    }
+
+    footer {
+      padding: 26px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .footer-inner {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .contact-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .workflow-board {
+        max-width: 560px;
+      }
+
+      .metrics,
+      .process {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .sample-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .projects,
+      .services {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .hero {
+        padding-top: 52px;
+      }
+
+      .metrics,
+      .process {
+        grid-template-columns: 1fr;
+      }
+
+      .zap-card {
+        grid-template-columns: 40px 1fr;
+      }
+
+      .status {
+        grid-column: 2;
+        width: fit-content;
+      }
+
+      .service {
+        grid-template-columns: 1fr;
+      }
+
+      .automation-step {
+        grid-template-columns: 1fr;
+      }
+
+      .record-row {
+        display: block;
+      }
+
+      .record-row strong {
+        display: block;
+        margin-top: 2px;
+        text-align: left;
+      }
+
+      .contact-panel {
+        padding: 24px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav" aria-label="Primary navigation">
+      <a class="brand" href="#top" aria-label="AI Automation Portfolio home">
+        <span class="brand-mark">Z</span>
+        <span>Alrose's AI Automation Portfolio</span>
+      </a>
+      <div class="nav-links">
+        <a href="#work">Work</a>
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#sample">Sample</a>
+        <a class="button secondary" href="#contact">Start a Project</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <div class="hero-grid">
+          <div>
+            <span class="eyebrow">Zapier + AI business systems</span>
+            <h1 id="hero-title">AI automations that turn busywork into reliable workflows.</h1>
+            <p class="hero-copy">I design Zapier-powered automations that connect forms, CRMs, email, spreadsheets, OpenAI, Slack, and your daily operations so teams can move faster with fewer manual handoffs.</p>
+            <div class="hero-actions">
+              <a class="button" href="#work">View Portfolio</a>
+              <a class="button secondary" href="#contact">Book an Automation Audit</a>
+            </div>
+          </div>
+
+          <aside class="workflow-board" aria-label="Example automation workflow">
+            <div class="zap-card">
+              <div class="zap-icon orange">1</div>
+              <div>
+                <strong>Lead Captured</strong>
+                <span>Typeform, website form, or Facebook Lead Ads</span>
+              </div>
+              <div class="status">Live</div>
+            </div>
+            <div class="zap-card">
+              <div class="zap-icon green">AI</div>
+              <div>
+                <strong>AI Qualification</strong>
+                <span>OpenAI summarizes, scores, and routes the lead</span>
+              </div>
+              <div class="status">Smart</div>
+            </div>
+            <div class="zap-card">
+              <div class="zap-icon blue">CRM</div>
+              <div>
+                <strong>Follow-Up Sent</strong>
+                <span>HubSpot, Gmail, Slack, and Google Sheets updated</span>
+              </div>
+              <div class="status">Done</div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="impact-title">
+      <div class="section-inner">
+        <div class="section-heading">
+          <h2 id="impact-title">Built for measurable operational impact.</h2>
+          <p>Every automation is mapped to a business result: faster response times, cleaner data, fewer missed tasks, and repeatable workflows your team can trust.</p>
+        </div>
+        <div class="metrics" aria-label="Portfolio metrics">
+          <div class="metric">
+            <strong>25+</strong>
+            <span>Zapier workflows designed</span>
+          </div>
+          <div class="metric">
+            <strong>15 hrs</strong>
+            <span>Average weekly admin time saved</span>
+          </div>
+          <div class="metric">
+            <strong>8</strong>
+            <span>Common apps connected per system</span>
+          </div>
+          <div class="metric">
+            <strong>24/7</strong>
+            <span>Automations monitoring routine work</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" aria-labelledby="work-title">
+      <div class="section-inner">
+        <div class="section-heading">
+          <h2 id="work-title">Featured automation projects.</h2>
+          <p>A sample of portfolio-ready systems for service businesses, sales teams, creators, and operations teams.</p>
+        </div>
+        <div class="projects">
+          <article class="project">
+            <div>
+              <div class="project-top">
+                <span class="project-badge">Lead Operations</span>
+                <div class="mini-flow" aria-hidden="true">
+                  <span class="dot"></span>
+                  <span class="dot"></span>
+                  <span class="dot"></span>
+                </div>
+              </div>
+              <h3>AI lead intake and CRM routing</h3>
+              <p>New inquiries are captured, enriched with AI summaries, scored by fit, assigned to the right owner, and logged in HubSpot with a tailored first response.</p>
+            </div>
+            <div class="project-result">Result: faster replies and cleaner sales pipelines</div>
+          </article>
+
+          <article class="project">
+            <div>
+              <div class="project-top">
+                <span class="project-badge">Client Delivery</span>
+                <div class="mini-flow" aria-hidden="true">
+                  <span class="dot"></span>
+                  <span class="dot"></span>
+                  <span class="dot"></span>
+                </div>
+              </div>
+              <h3>Client onboarding command center</h3>
+              <p>Signed proposals trigger folders, welcome emails, task lists, Slack alerts, calendar invites, and a live project tracker without manual setup.</p>
+            </div>
+            <div class="project-result">Result: consistent onboarding in minutes</div>
+          </article>
+
+          <article class="project">
+            <div>
+              <div class="project-top">
+                <span class="project-badge">Content Systems</span>
+                <div class="mini-flow" aria-hidden="true">
+                  <span class="dot"></span>
+                  <span class="dot"></span>
+                  <span class="dot"></span>
+                </div>
+              </div>
+              <h3>AI content repurposing pipeline</h3>
+              <p>Long-form notes or transcripts are transformed into drafts for LinkedIn, email, and blog outlines, then moved into review queues for approval.</p>
+            </div>
+            <div class="project-result">Result: more content with less production drag</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="services-band" aria-labelledby="services-title">
+      <div class="section-inner">
+        <div class="section-heading">
+          <h2 id="services-title">Services for smarter Zapier systems.</h2>
+          <p>From one high-value workflow to a full operations layer, each build is documented, tested, and designed so your team can maintain it.</p>
+        </div>
+        <div class="services">
+          <article class="service">
+            <div class="service-icon">A</div>
+            <div>
+              <h3>Automation Audit</h3>
+              <p>Review your current manual tasks, app stack, data handoffs, and highest-return automation opportunities.</p>
+            </div>
+          </article>
+          <article class="service">
+            <div class="service-icon">Z</div>
+            <div>
+              <h3>Zapier Buildout</h3>
+              <p>Design and launch multi-step Zaps with filters, paths, formatting, webhooks, delays, and error handling.</p>
+            </div>
+          </article>
+          <article class="service">
+            <div class="service-icon">AI</div>
+            <div>
+              <h3>OpenAI Integration</h3>
+              <p>Add AI classification, summarization, drafting, extraction, and routing inside your existing workflows.</p>
+            </div>
+          </article>
+          <article class="service">
+            <div class="service-icon">D</div>
+            <div>
+              <h3>Documentation and Training</h3>
+              <p>Receive clear workflow maps, testing notes, handoff documentation, and practical team walkthroughs.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" aria-labelledby="process-title">
+      <div class="section-inner">
+        <div class="section-heading">
+          <h2 id="process-title">A practical build process.</h2>
+          <p>The goal is not just to connect apps. It is to make the workflow dependable, transparent, and useful for real daily work.</p>
+        </div>
+        <div class="process">
+          <article class="step">
+            <h3>Map</h3>
+            <p>Define the trigger, data sources, decision points, owner responsibilities, and success metric.</p>
+          </article>
+          <article class="step">
+            <h3>Build</h3>
+            <p>Create the Zapier workflow, prompts, branches, formatting rules, and destination updates.</p>
+          </article>
+          <article class="step">
+            <h3>Test</h3>
+            <p>Run realistic records through the system and handle missing data, duplicates, failures, and edge cases.</p>
+          </article>
+          <article class="step">
+            <h3>Launch</h3>
+            <p>Document the automation, train the team, monitor performance, and refine after live usage.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="sample" class="sample" aria-labelledby="sample-title">
+      <div class="section-inner">
+        <div class="section-heading">
+          <h2 id="sample-title">Sample Zapier AI Automations.</h2>
+          <p>Portfolio-ready examples showing how AI and Zapier can turn incoming requests, site updates, and expense records into organized dashboards, team alerts, and ready-to-send follow-ups.</p>
+        </div>
+
+        <div class="sample-layout">
+          <article class="sample-card">
+            <span class="sample-label">Lead qualification Zap</span>
+            <h3>Website inquiry to AI-scored sales follow-up</h3>
+            <p>This automation turns a form submission into a clean CRM record, AI summary, priority score, internal Slack alert, and personalized email draft.</p>
+
+            <div class="automation-stack" aria-label="Sample Zapier automation steps">
+              <div class="automation-step">
+                <div class="step-token">1</div>
+                <div>
+                  <strong>Trigger: New website form submission</strong>
+                  <span>Zapier watches Typeform, Webflow, or Google Forms for a new inquiry with name, email, service needed, budget, and message.</span>
+                </div>
+              </div>
+              <div class="automation-step">
+                <div class="step-token">2</div>
+                <div>
+                  <strong>AI action: Summarize and qualify</strong>
+                  <span>OpenAI extracts the client goal, urgency, budget fit, requested service, and suggested next step from the message.</span>
+                </div>
+              </div>
+              <div class="automation-step">
+                <div class="step-token">3</div>
+                <div>
+                  <strong>Zapier paths: Route by priority</strong>
+                  <span>High-fit leads go to the sales channel immediately. Lower-fit leads are logged for weekly review.</span>
+                </div>
+              </div>
+              <div class="automation-step">
+                <div class="step-token">4</div>
+                <div>
+                  <strong>Actions: CRM, Slack, Sheets, Gmail</strong>
+                  <span>The Zap creates a HubSpot contact, posts a Slack summary, updates Google Sheets, and drafts a personalized Gmail response.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="tool-list" aria-label="Tools used in the sample automation">
+              <span class="tool-pill">Zapier</span>
+              <span class="tool-pill">OpenAI</span>
+              <span class="tool-pill">HubSpot</span>
+              <span class="tool-pill">Slack</span>
+              <span class="tool-pill">Google Sheets</span>
+              <span class="tool-pill">Gmail</span>
+            </div>
+          </article>
+
+          <article class="sample-output">
+            <div class="output-header">
+              <h3>Example output</h3>
+              <p>What the business receives after the Zap runs.</p>
+            </div>
+            <div class="output-body">
+              <div class="record" aria-label="Sample qualified lead record">
+                <div class="record-row">
+                  <span>Lead</span>
+                  <strong>M*** S*****, Operations Manager</strong>
+                </div>
+                <div class="record-row">
+                  <span>AI Summary</span>
+                  <strong>Needs automated client onboarding for a growing consulting team.</strong>
+                </div>
+                <div class="record-row">
+                  <span>Priority Score</span>
+                  <strong>92 / 100</strong>
+                </div>
+                <div class="record-row">
+                  <span>Recommended Next Step</span>
+                  <strong>Book discovery call within 24 hours.</strong>
+                </div>
+              </div>
+
+              <div class="draft-email">
+                <strong>Draft Gmail response:</strong>
+                <p>Hi M***, thanks for reaching out. Based on your onboarding process, I can help connect your form, CRM, folder setup, task list, and welcome email into one Zapier workflow. Would you be open to a 20-minute call this week?</p>
+              </div>
+
+              <div class="record" aria-label="Sample Slack notification">
+                <div class="record-row">
+                  <span>Slack Alert</span>
+                  <strong>New high-priority automation lead assigned to Sales.</strong>
+                </div>
+                <div class="record-row">
+                  <span>Sheet Status</span>
+                  <strong>Logged with timestamp, source, budget range, and owner.</strong>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="sample-layout">
+          <article class="sample-card">
+            <span class="sample-label">Construction company Zap</span>
+            <h3>Project estimate request to job intake dashboard</h3>
+            <p>This automation helps a construction company capture estimate requests, identify the project type, organize site details, alert the estimator, and prepare a professional response.</p>
+
+            <div class="automation-stack" aria-label="Construction company Zapier automation steps">
+              <div class="automation-step">
+                <div class="step-token">1</div>
+                <div>
+                  <strong>Trigger: New estimate request</strong>
+                  <span>A website form, Facebook Lead Ad, or email parser captures contact details, location, project description, timeline, budget range, and uploaded photos.</span>
+                </div>
+              </div>
+              <div class="automation-step">
+                <div class="step-token">2</div>
+                <div>
+                  <strong>AI action: Classify project and extract scope</strong>
+                  <span>OpenAI labels the job as renovation, roofing, concrete, electrical, or general construction, then pulls out materials, urgency, access notes, and missing details.</span>
+                </div>
+              </div>
+              <div class="automation-step">
+                <div class="step-token">3</div>
+                <div>
+                  <strong>Zapier paths: Assign the right estimator</strong>
+                  <span>Requests are routed by project type, location, and urgency so emergency jobs get flagged while standard estimates go into the normal queue.</span>
+                </div>
+              </div>
+              <div class="automation-step">
+                <div class="step-token">4</div>
+                <div>
+                  <strong>Actions: Airtable, Drive, Slack, Gmail</strong>
+                  <span>The Zap creates a project record, stores photos in Google Drive, posts a Slack alert, and drafts a response asking for any missing site details.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="tool-list" aria-label="Tools used in the construction automation">
+              <span class="tool-pill">Zapier</span>
+              <span class="tool-pill">OpenAI</span>
+              <span class="tool-pill">Airtable</span>
+              <span class="tool-pill">Google Drive</span>
+              <span class="tool-pill">Slack</span>
+              <span class="tool-pill">Gmail</span>
+            </div>
+          </article>
+
+          <article class="sample-output">
+            <div class="output-header">
+              <h3>Construction output</h3>
+              <p>What the estimator and office team receive automatically.</p>
+            </div>
+            <div class="output-body">
+              <div class="record" aria-label="Sample construction project record">
+                <div class="record-row">
+                  <span>Project Type</span>
+                  <strong>Kitchen renovation with cabinet and tile work</strong>
+                </div>
+                <div class="record-row">
+                  <span>AI Scope Summary</span>
+                  <strong>Client wants layout changes, new countertops, backsplash, and lighting upgrades.</strong>
+                </div>
+                <div class="record-row">
+                  <span>Priority</span>
+                  <strong>Medium urgency, estimate requested this week</strong>
+                </div>
+                <div class="record-row">
+                  <span>Assigned To</span>
+                  <strong>Residential renovation estimator</strong>
+                </div>
+              </div>
+
+              <div class="draft-email">
+                <strong>Draft Gmail response:</strong>
+                <p>Hi, thanks for requesting a kitchen renovation estimate. We received your project notes and photos. To prepare an accurate quote, could you confirm the property address, preferred site-visit times, and whether permits have already been discussed?</p>
+              </div>
+
+              <div class="record" aria-label="Sample construction team notification">
+                <div class="record-row">
+                  <span>Slack Alert</span>
+                  <strong>New renovation estimate with photos ready for review.</strong>
+                </div>
+                <div class="record-row">
+                  <span>Drive Folder</span>
+                  <strong>Created with uploaded images and client intake details.</strong>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="sample-layout">
+          <article class="sample-card">
+            <span class="sample-label">Construction progress monitor</span>
+            <h3>Physical accomplishment and expense tracking dashboard</h3>
+            <p>This automation helps a construction company compare site accomplishment against financial spending, detect cost overruns early, and notify project managers when progress and expenses are no longer aligned.</p>
+
+            <div class="automation-stack" aria-label="Construction progress and expense monitoring automation steps">
+              <div class="automation-step">
+                <div class="step-token">1</div>
+                <div>
+                  <strong>Trigger: Daily site progress update</strong>
+                  <span>Foremen submit physical accomplishment through Google Forms or Airtable, including percent complete, completed work items, manpower, equipment used, blockers, and site photos.</span>
+                </div>
+              </div>
+              <div class="automation-step">
+                <div class="step-token">2</div>
+                <div>
+                  <strong>Trigger: New expense or supplier invoice</strong>
+                  <span>Zapier captures expenses from Google Sheets, QuickBooks, email parser, or uploaded invoices, then matches each cost to the correct project phase or work package.</span>
+                </div>
+              </div>
+              <div class="automation-step">
+                <div class="step-token">3</div>
+                <div>
+                  <strong>AI action: Compare progress vs spending</strong>
+                  <span>OpenAI reviews physical progress, planned budget, actual expenses, and notes to summarize whether the project is on track, under-spending, delayed, or at risk of overrun.</span>
+                </div>
+              </div>
+              <div class="automation-step">
+                <div class="step-token">4</div>
+                <div>
+                  <strong>Actions: Dashboard, alert, weekly report</strong>
+                  <span>The Zap updates Airtable or Google Sheets, posts risk alerts in Slack, and drafts a weekly progress report for the project owner.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="tool-list" aria-label="Tools used in the construction progress automation">
+              <span class="tool-pill">Zapier</span>
+              <span class="tool-pill">OpenAI</span>
+              <span class="tool-pill">Google Forms</span>
+              <span class="tool-pill">QuickBooks</span>
+              <span class="tool-pill">Airtable</span>
+              <span class="tool-pill">Slack</span>
+            </div>
+          </article>
+
+          <article class="sample-output">
+            <div class="output-header">
+              <h3>Monitoring output</h3>
+              <p>What management sees after the automation compares accomplishment and cost.</p>
+            </div>
+            <div class="output-body">
+              <div class="record" aria-label="Sample construction progress monitoring record">
+                <div class="record-row">
+                  <span>Physical Accomplishment</span>
+                  <strong>62% complete</strong>
+                </div>
+                <div class="record-row">
+                  <span>Financial Expense</span>
+                  <strong>74% of budget used</strong>
+                </div>
+                <div class="record-row">
+                  <span>AI Risk Status</span>
+                  <strong>Cost is ahead of site progress by 12%</strong>
+                </div>
+                <div class="record-row">
+                  <span>Recommended Action</span>
+                  <strong>Review material purchases and subcontractor billing before next release.</strong>
+                </div>
+              </div>
+
+              <div class="draft-email">
+                <strong>Draft weekly report:</strong>
+                <p>Project progress is currently at 62% while expenses have reached 74% of the approved budget. The largest variance is in materials and subcontractor billing. Recommend checking pending deliveries, validating completed quantities, and holding non-critical purchases until the next site inspection.</p>
+              </div>
+
+              <div class="record" aria-label="Sample construction progress alert">
+                <div class="record-row">
+                  <span>Slack Alert</span>
+                  <strong>Budget usage is higher than physical accomplishment for Project Alpha.</strong>
+                </div>
+                <div class="record-row">
+                  <span>Dashboard Status</span>
+                  <strong>Updated with progress percentage, actual cost, variance, and AI notes.</strong>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact" aria-labelledby="contact-title">
+      <div class="section-inner">
+        <div class="contact-panel">
+          <div>
+            <h2 id="contact-title">Ready to automate your next workflow?</h2>
+            <p>Send your current process, the apps you use, and the outcome you want. I will help turn it into a Zapier and AI automation plan.</p>
+          </div>
+          <a class="button" href="https://mail.google.com/mail/?view=cm&fs=1&to=alrosecapito25@gmail.com&su=AI%20Automation%20Project" target="_blank" rel="noopener">Email Me</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>AI Automation Portfolio using Zapier</span>
+      <span>Zapier, OpenAI, CRM, email, spreadsheets, and operations workflows</span>
+    </div>
+  </footer>
+</body>
+</html>
